@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-center">Login</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    
+    <!-- Display Flash Messages (success or error) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for category, message in messages %}
+                <li class="alert alert-{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Username Input -->
+    <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control", placeholder="Enter your username") }}
+    </div>
+    
+    <!-- Password Input -->
+    <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control", placeholder="Enter your password") }}
+    </div>
+    
+    <!-- Submit Button -->
+    <div class="mb-3">
+        {{ form.submit(class="btn btn-primary w-100") }}
+    </div>
+</form>
+
+<!-- Registration Link (for Customers or Professionals) -->
+<p class="text-center">
+    Don't have an account? <a href="/register">Register here</a>.
+</p>
+
+{% endblock %}

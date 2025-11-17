@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Edit Service</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <form method="POST" class="p-4 border rounded bg-light shadow-sm">
+                <!-- Service Name -->
+                <div class="mb-3">
+                    <label for="name" class="form-label fw-bold">Service Name</label>
+                    <input type="text" name="name" id="name" class="form-control" value="{{ service.name }}" required>
+                </div>
+
+                <!-- Base Price -->
+                <div class="mb-3">
+                    <label for="base_price" class="form-label fw-bold">Base Price</label>
+                    <input type="text" name="base_price" id="base_price" class="form-control" value="{{ service.base_price }}" required>
+                </div>
+
+                <!-- Time Required -->
+                <div class="mb-3">
+                    <label for="time_required" class="form-label fw-bold">Time Required (in minutes)</label>
+                    <input type="text" name="time_required" id="time_required" class="form-control" value="{{ service.time_required }}" required>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label fw-bold">Description</label>
+                    <textarea name="description" id="description" class="form-control" rows="4" required>{{ service.description }}</textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary w-100">Update Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

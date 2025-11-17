@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center">Register</h2>
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.confirm_password.label(class="form-label") }}
+        {{ form.confirm_password(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.address.label(class="form-label") }}
+        {{ form.address(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.pincode.label(class="form-label") }}
+        {{ form.pincode(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.user_type.label(class="form-label") }}
+        {{ form.user_type(class="form-select") }}
+    </div>
+    <div class="mb-3" id="resume-field" style="display: none;">
+        <label class="form-label">Upload Resume (PDF):</label>
+        <input type="file" name="resume" class="form-control">
+    </div>
+    <div class="mb-3">
+        {{ form.submit(class="btn btn-primary") }}
+    </div>
+</form>
+<script>
+    const userTypeField = document.querySelector('select[name="user_type"]');
+    const resumeField = document.getElementById('resume-field');
+    userTypeField.addEventListener('change', function() {
+        if (this.value === 'Professional') {
+            resumeField.style.display = 'block';
+        } else {
+            resumeField.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Admin Dashboard</h2>
+
+    <!-- Search Form -->
+    <div class="mb-4">
+        <form action="{{ url_for('search_users') }}" method="get" class="input-group">
+            <input type="text" name="query" class="form-control" placeholder="Search users..." value="{{ request.args.get('query', '') }}">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Manage Services Section -->
+    <h3 class="mt-4 text-secondary">Manage Services</h3>
+    <form method="POST" action="/admin/add_service" class="card p-4 mb-4 shadow-sm">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="name" class="form-control" placeholder="Service Name" required>
+            </div>
+            <div class="col-md-6">
+                <input type="number" name="base_price" class="form-control" placeholder="Base Price" required>
+            </div>
+            <div class="col-md-6">
+                <input type="text" name="time_required" class="form-control" placeholder="Time Required" required>
+            </div>
+            <div class="col-md-6">
+                <textarea name="description" class="form-control" placeholder="Description"></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3 w-100">Add Service</button>
+    </form>
+
+    <!-- Services Table -->
+    <h3 class="mt-4 text-secondary">Services</h3>
+    <div class="table-responsive">
+        <table class="table table-striped shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Base Price</th>
+                    <th>Time Required</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <td>{{ service.name }}</td>
+                    <td>{{ service.base_price }}</td>
+                    <td>{{ service.time_required }}</td>
+                    <td>{{ service.description }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_service', service_id=service.service_id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('edit_service', service_id=service.service_id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Edit</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Professionals Table -->
+    <h3 class="mt-4 text-secondary">Professionals</h3>
+    <div class="table-responsive">
+        <table class="table table-striped shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Service Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for professional in professionals %}
+                <tr>
+                    <td>{{ professional.name }}</td>
+                    <td>{{ professional.service_type.name if professional.service_type else 'N/A' }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('approve_professional', prof_id=professional.prof_id) }}" style="display:inline;">
+                            <input type="text" name="service_type_id" placeholder="Service Type ID" class="form-control-sm">
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('block_user', user_type='Professional', user_id=professional.prof_id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Block</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Customers Table -->
+    <h3 class="mt-4 text-secondary">Customers</h3>
+    <div class="table-responsive">
+        <table class="table table-striped shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.username }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('block_user', user_type='Customer', user_id=customer.cust_id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Block</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+</div>
+{% endblock %}

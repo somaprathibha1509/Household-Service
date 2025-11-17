@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Customer Dashboard</h2>
+
+    <!-- Request New Service Button -->
+    <div class="d-flex justify-content-end mb-4">
+        <a href="{{ url_for('request_service') }}" class="btn btn-primary">Request New Service</a>
+    </div>
+
+    <!-- Service Requests Section -->
+    <div>
+        <h4 class="mb-3">Your Service Requests</h4>
+
+        {% if service_requests %}
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                    <th>Date Requested</th>
+                    <th>Date of Completion</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in service_requests %}
+                <tr>
+                    <td>{{ request.service.name }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if request.status == 'pending' %} bg-warning text-dark 
+                            {% elif request.status == 'accepted' %} bg-info 
+                            {% elif request.status == 'completed' %} bg-success 
+                            {% else %} bg-secondary 
+                            {% endif %}
+                        ">
+                            {{ request.status }}
+                        </span>
+                    </td>
+                    <td>{{ request.remarks or 'N/A' }}</td>
+                    <td>{{ request.date_of_request.strftime('%d-%b-%Y') }}</td>
+                    <td>{{ request.date_of_completion.strftime('%d-%b-%Y') if request.date_of_completion else 'N/A' }}</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <!-- Mark as Completed Button -->
+                            {% if request.status == 'accepted' %}
+                            <form method="POST" action="{{ url_for('mark_service_completed', request_id=request.service_request_id) }}">
+                                <button type="submit" class="btn btn-success btn-sm">Mark as Completed</button>
+                            </form>
+                            {% elif request.status == 'completed' %}
+                            <button class="btn btn-secondary btn-sm" disabled>Completed</button>
+                            {% endif %}
+
+                            <!-- Delete Button -->
+                            <form method="POST" action="{{ url_for('delete_service_request', request_id=request.service_request_id) }}">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-warning text-center" role="alert">
+            You have no service requests at the moment.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
